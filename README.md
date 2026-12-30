@@ -19,7 +19,7 @@ Official GitHub documentation: https://docs.github.com/en/pages/getting-started-
 
 ## Before making the site public
 
-- Review the portrait, personal email address, phone number, internship dates and academic claims. These were retained from the supplied portfolio. GitHub Pages makes the published files public.
+- Review the portrait, personal email address, phone number, LinkedIn profile, internship dates and academic claims. These were retained from the supplied portfolio. GitHub Pages makes the published files public.
 - The existing Formspree endpoint (`https://formspree.io/f/xjyrlnkw`) has been preserved. Verify that it belongs to your account, is active, has the correct recipient and is permitted for your GitHub Pages site; then send one test enquiry from the deployed URL.
 - The site is static. The contact form uses Formspree; if that service cannot confirm a submission, it preserves the message and offers a direct email fallback. The email and telephone links do not depend on Formspree.
 - No canonical URL or Open Graph image URL is hardcoded, because the final GitHub account and repository URL were not supplied. Add these absolute URLs once the domain is known.
