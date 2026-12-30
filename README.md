@@ -2,16 +2,20 @@
 
 A static, responsive portfolio with an editorial architectural design and eight standalone project case-study pages. All original images and the two open-source font families are included locally. No npm, framework, build process, API key, Google Fonts connection, or server is needed to display the site.
 
-## Deploy on GitHub Pages
+## Deploy on GitHub Pages using GitHub Actions
 
 1. Extract the ZIP.
-2. Create a GitHub repository (for example, `portfolio`).
-3. Upload **the contents of this folder** to its `main` branch: `index.html`, `assets/`, `projects/`, `.nojekyll` and this README. Do not put these files inside another folder.
-4. Open the repository's **Settings → Pages**.
-5. Under **Build and deployment**, select **Deploy from a branch**, then choose **main** and **/(root)**. Save.
-6. GitHub will show the published URL after deployment. For a repository named `portfolio`, it usually looks like `https://YOUR-USERNAME.github.io/portfolio/`. A repository called `YOUR-USERNAME.github.io` is served at the account's root address.
+2. Create a GitHub repository (for example, `portfolio`) with the default branch named `main`.
+3. Upload **everything inside the extracted folder**, including the hidden `.github/workflows/deploy.yml` folder, `index.html`, `assets/` and `projects/`, to the repository root. Do not upload the ZIP itself.
+4. Open **Settings → Pages**. Under **Build and deployment**, select **GitHub Actions** as the source.
+5. Open **Actions → Deploy portfolio to GitHub Pages → Run workflow** and select `main` for the first deployment. Subsequent pushes to `main` deploy automatically.
+6. Find the live URL in the successful deployment or **Settings → Pages**.
 
-Official GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+The workflow validates the JavaScript and stages only public website files. No build dependencies or custom secrets are required. If your default branch has a different name, update both the push trigger and deploy job condition in `.github/workflows/deploy.yml`. If a run fails, inspect its logs and verify the repository's Pages source and environment permissions.
+
+An alternative is **Deploy from a branch → main → /(root)**. Use one publishing method, not both.
+
+Official GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
 ## Before making the site public
 
@@ -40,6 +44,7 @@ assets/
   images/                 Original supplied photographs and project images
   fonts/                  Local typefaces and OFL licenses
 projects/                 Eight static project detail pages
+.github/workflows/deploy.yml  Automated GitHub Pages deployment
 .nojekyll                 Serve as plain static files
 README.md                 Deployment and maintenance notes
 ```
